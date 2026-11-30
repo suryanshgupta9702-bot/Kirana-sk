@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SK Kirana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- RailOne-Inspired Shimmer Loading Screen -->
+  <div id="loading-screen" class="loading-screen" aria-busy="true">
+    <header class="loading-topbar">
+      <div class="loading-brand">
+        <div class="brand-badge-sm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <div>
+          <div class="loading-title" data-i18n="app_title">SK Kirana</div>
+          <div class="loading-sub" data-i18n="loading_subtitle">Loading offline store database...</div>
+        </div>
+      </div>
+      <div class="loading-notif-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#334155" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </div>
+    </header>
+
+    <main class="loading-body">
+      <div class="skeleton-hero shimmer"></div>
+      <div class="skeleton-grid-4">
+        <div class="skeleton-card shimmer"></div>
+        <div class="skeleton-card shimmer"></div>
+        <div class="skeleton-card shimmer"></div>
+        <div class="skeleton-card shimmer"></div>
+      </div>
+      <div class="skeleton-line-lg shimmer"></div>
+      <div class="skeleton-row-cards">
+        <div class="skeleton-box shimmer"></div>
+        <div class="skeleton-box shimmer"></div>
+        <div class="skeleton-box shimmer"></div>
+      </div>
+      <div class="skeleton-line-md shimmer"></div>
+      <div class="skeleton-list-item shimmer"></div>
+      <div class="skeleton-list-item shimmer"></div>
+    </main>
+
+    <nav class="loading-bottom-blue-bar" aria-hidden="true">
+      <div class="lbb-item"><span class="lbb-dot"></span><span class="lbb-bar"></span></div>
+      <div class="lbb-item"><span class="lbb-dot"></span><span class="lbb-bar"></span></div>
+      <div class="lbb-item"><span class="lbb-dot"></span><span class="lbb-bar"></span></div>
+      <div class="lbb-item"><span class="lbb-dot"></span><span class="lbb-bar"></span></div>
+    </nav>
+  </div>
+
+  <!-- Main POS Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="pos-header">
+      <div class="header-left">
+        <button id="btn-toggle-nav" class="icon-btn" type="button" aria-label="Toggle Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="shop-identity" id="header-shop-click">
+          <div class="brand-badge-sm" id="header-logo-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
+          <div class="shop-titles">
+            <span id="header-shop-name" class="shop-name">SK Kirana</span>
+            <span id="header-page-label" class="page-sub">Billing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Barcode & Product Search Bar (shown prominently on Billing) -->
+      <div class="header-search-wrap" id="header-scanner-bar">
+        <div class="search-box">
+          <button
+            id="btn-inline-barcode-scan"
+            class="search-scan-icon-btn"
+            type="button"
+            title="Scan Barcode with Camera"
+            aria-label="Scan Barcode with Camera"
+          >
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <line x1="7" y1="8" x2="7" y2="16"/><line x1="11" y1="8" x2="11" y2="16"/>
+              <line x1="15" y1="8" x2="15" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/>
+            </svg>
+          </button>
+          <input
+            type="search"
+            id="pos-barcode-search"
+            class="search-input"
+            enterkeyhint="search"
+            placeholder="Scan barcode or search product name..."
+            autocomplete="off"
+          />
+          <button id="btn-search-submit" class="search-go-btn hidden" type="button" aria-label="Search or Add Barcode">Add</button>
+          <button id="btn-clear-search" class="clear-search-btn hidden" type="button" aria-label="Clear">&times;</button>
+          <kbd class="kbd-badge hide-xs" title="Search Products (F2)">F2</kbd>
+        </div>
+        <button id="btn-camera-scan" class="btn-orange btn-scan" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span class="hide-xs" data-i18n="scan_camera">Camera Scan</span>
+        </button>
+        <span class="scanner-pill hide-md" title="USB & Bluetooth HID keyboard-wedge scanners work automatically">
+          <span class="dot-green"></span>
+          <span data-i18n="scanner_ready">USB / BT Ready</span>
+        </span>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-shortcuts-help" class="lang-chip hide-xs" type="button" title="Keyboard Shortcuts (F1–F9)">
+          <span data-i18n="shortcuts_label">Shortcuts</span>
+        </button>
+        <button id="btn-lang-toggle" class="lang-chip" type="button" title="Switch English / Hindi">EN / हिं</button>
+        <button id="btn-notifications" class="icon-btn notif-btn" type="button" aria-label="Store Alerts">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="notif-badge" class="notif-badge hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="pos-workspace">
+      <!-- Navigation Drawer / Rail Backdrop -->
+      <div id="nav-backdrop" class="nav-backdrop hidden"></div>
+
+      <!-- Left Navigation Menu (All 11 Pages — No Customer Management) -->
+      <aside id="side-nav" class="side-nav">
+        <div class="side-nav-header">
+          <span class="side-nav-title">POS MENU</span>
+          <button id="btn-close-nav" class="icon-btn close-nav-mobile" type="button">&times;</button>
+        </div>
+        <nav class="nav-list" id="nav-list"></nav>
+        <div class="side-nav-footer">
+          <div class="offline-pill">
+            <span class="dot-green"></span> Offline IndexedDB
+          </div>
+          <div class="no-cust-note" data-i18n="no_customer_note">Direct counter billing</div>
+        </div>
+      </aside>
+
+      <!-- Main Page View Container -->
+      <main id="main-view" class="main-view"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Backdrop & Container -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <!-- Right-Side Notification Alerts Drawer -->
+  <div id="notif-backdrop" class="notif-backdrop hidden"></div>
+  <aside id="notif-drawer" class="notif-drawer" aria-label="Store Alerts" aria-hidden="true"></aside>
+
+  <!-- Toast Banner -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Hidden 80mm Print Container -->
+  <div id="print-only-80mm" class="print-only-80mm"></div>
+
+  <!-- Hidden File Input Fallback for Backup Import / Image Upload -->
+  <input type="file" id="hidden-json-import" accept=".json,application/json" class="hidden" />
+  <input type="file" id="hidden-image-picker" accept="image/*" class="hidden" />
+
+  <script src="js/i18n.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/printer.js"></script>
+  <script src="vendor/react.production.min.js"></script>
+  <script src="vendor/react-dom.production.min.js"></script>
+  <script src="vendor/prop-types.min.js"></script>
+  <script src="vendor/Recharts.js"></script>
+  <script src="js/views_pos.js"></script>
+  <script src="js/views_inventory.js"></script>
+  <script src="js/views_finance.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

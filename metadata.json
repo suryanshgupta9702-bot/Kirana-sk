@@ -1,0 +1,6 @@
+{
+  "name": "SK Kirana",
+  "description": "Offline-first SK Kirana POS management system with billing, barcode scanning, stock, expenses, P&L, UPI QR, and 80mm thermal printing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
